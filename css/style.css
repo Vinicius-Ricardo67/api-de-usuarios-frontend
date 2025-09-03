@@ -1,0 +1,153 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #181818;
+    color: #eee;
+    margin: 0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    width: 100%;
+    max-width: 960px;
+    text-align: center;
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.action-boxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 960px;
+    margin-bottom: 30px;
+}
+
+.action-box {
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    width: 200px;
+    height: 100px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+}
+
+.action-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.8);
+}
+
+#create-box { background-color: #51dc5c; }
+#edit-box { background-color: #f7941e; }
+#view-box { background-color: #5899f3; }
+#delete-box { background-color: #ff5555; }
+
+#action-content {
+    width: 100%;
+    max-width: 960px;
+    background-color: #222;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: inset 0 0 10px #000;
+}
+
+form label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+form input, form select {
+    background-color: #2a2a2a;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    margin-top: 5px;
+}
+
+form button {
+    background-color: #00b3b3;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #009191;
+}
+
+.user-card {
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    padding: 30px 30px;
+    margin-bottom: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-card span {
+    font-weight: 500;
+}
+
+.user-card button {
+    background-color: #00b3b3;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-left: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.user-card button:hover {
+    background-color: #009191;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: none;
+    font-weight: 500;
+}
+
+.message.success {
+    background-color: #4caf50;
+    color: white;
+}
+
+.message.error {
+    background-color: #f44336;
+    color: white;
+}
+
