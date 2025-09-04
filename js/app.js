@@ -1,5 +1,9 @@
-const API_URL = "http://localhost:3333/users.json";
+const API_URL = "http://localhost:3333/users.json"; 
 const contentArea = document.getElementById("action-content");
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderUsers();
+});
 
 async function getUsers() {
   try {
@@ -113,15 +117,12 @@ async function renderUsers() {
     card.classList.add("user-card");
     card.innerHTML = `
       <div>
+        <span><strong>ID:</strong> ${user.id}</span><br>
         <span><strong>Nome:</strong> ${user.nome} ${user.sobrenome}</span><br>
         <span><strong>Idade:</strong> ${user.idade}</span><br>
         <span><strong>Profissão:</strong> ${user.profissao}</span><br>
         <span><strong>Cidade:</strong> ${user.cidade}</span><br>
         <span><strong>Estado:</strong> ${user.estado}</span>
-      </div>
-      <div>
-        <button onclick='renderEditForm("${user.id}")'>Editar</button>
-        <button onclick='handleDelete("${user.id}")'>Excluir</button>
       </div>
     `;
     contentArea.appendChild(card);
@@ -136,43 +137,13 @@ async function renderEditForm(id) {
   contentArea.innerHTML = `
     <h2>Editar Usuário</h2>
     <form id="edit-form">
+      <p><strong>ID:</strong> ${user.id}</p>
       <label>Nome: <input type="text" id="nome" value="${user.nome}" required></label>
       <label>Sobrenome: <input type="text" id="sobrenome" value="${user.sobrenome}" required></label>
-      <label>Idade: <input type="number" id="idade" value="${user.idade}" required min="0" max="120"></label>
+      <label>Idade: <input type="number" id="idade" value="${user.idade}" required></label>
       <label>Profissão: <input type="text" id="profissao" value="${user.profissao}" required></label>
       <label>Cidade: <input type="text" id="cidade" value="${user.cidade}" required></label>
-      <label>Estado: 
-        <select id="estado" required>
-          <option value="">Selecione</option>
-          <option value="AC" ${user.estado==="AC"?"selected":""}>AC</option>
-          <option value="AL" ${user.estado==="AL"?"selected":""}>AL</option>
-          <option value="AP" ${user.estado==="AP"?"selected":""}>AP</option>
-          <option value="AM" ${user.estado==="AM"?"selected":""}>AM</option>
-          <option value="BA" ${user.estado==="BA"?"selected":""}>BA</option>
-          <option value="CE" ${user.estado==="CE"?"selected":""}>CE</option>
-          <option value="DF" ${user.estado==="DF"?"selected":""}>DF</option>
-          <option value="ES" ${user.estado==="ES"?"selected":""}>ES</option>
-          <option value="GO" ${user.estado==="GO"?"selected":""}>GO</option>
-          <option value="MA" ${user.estado==="MA"?"selected":""}>MA</option>
-          <option value="MT" ${user.estado==="MT"?"selected":""}>MT</option>
-          <option value="MS" ${user.estado==="MS"?"selected":""}>MS</option>
-          <option value="MG" ${user.estado==="MG"?"selected":""}>MG</option>
-          <option value="PA" ${user.estado==="PA"?"selected":""}>PA</option>
-          <option value="PB" ${user.estado==="PB"?"selected":""}>PB</option>
-          <option value="PR" ${user.estado==="PR"?"selected":""}>PR</option>
-          <option value="PE" ${user.estado==="PE"?"selected":""}>PE</option>
-          <option value="PI" ${user.estado==="PI"?"selected":""}>PI</option>
-          <option value="RJ" ${user.estado==="RJ"?"selected":""}>RJ</option>
-          <option value="RN" ${user.estado==="RN"?"selected":""}>RN</option>
-          <option value="RS" ${user.estado==="RS"?"selected":""}>RS</option>
-          <option value="RO" ${user.estado==="RO"?"selected":""}>RO</option>
-          <option value="RR" ${user.estado==="RR"?"selected":""}>RR</option>
-          <option value="SC" ${user.estado==="SC"?"selected":""}>SC</option>
-          <option value="SP" ${user.estado==="SP"?"selected":""}>SP</option>
-          <option value="SE" ${user.estado==="SE"?"selected":""}>SE</option>
-          <option value="TO" ${user.estado==="TO"?"selected":""}>TO</option>
-        </select>
-      </label>
+      <label>Estado: <input type="text" id="estado" value="${user.estado}" required></label>
       <button type="submit">Salvar Alterações</button>
     </form>
   `;
@@ -193,6 +164,42 @@ async function renderEditForm(id) {
   });
 }
 
+function renderSearchEditForm() {
+  contentArea.innerHTML = `
+    <h2>Editar Usuário</h2>
+    <form id="search-edit-form">
+      <label>Digite o ID do usuário:
+        <input type="text" id="userId" required>
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+  `;
+
+  document.getElementById("search-edit-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("userId").value;
+    renderEditForm(id);
+  });
+}
+
+function renderSearchDeleteForm() {
+  contentArea.innerHTML = `
+    <h2>Excluir Usuário</h2>
+    <form id="search-delete-form">
+      <label>Digite o ID do usuário:
+        <input type="text" id="deleteUserId" required>
+      </label>
+      <button type="submit">Excluir</button>
+    </form>
+  `;
+
+  document.getElementById("search-delete-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("deleteUserId").value;
+    handleDelete(id);
+  });
+}
+
 async function handleDelete(id) {
   if (confirm("Tem certeza que deseja excluir este usuário?")) {
     await deleteUser(id);
@@ -202,3 +209,5 @@ async function handleDelete(id) {
 
 document.getElementById("create-box").addEventListener("click", renderCreateForm);
 document.getElementById("view-box").addEventListener("click", renderUsers);
+document.getElementById("edit-box").addEventListener("click", renderSearchEditForm);
+document.getElementById("delete-box").addEventListener("click", renderSearchDeleteForm);
